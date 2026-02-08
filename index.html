@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      height: 100vh;
+      background-image: url("p.jpeg"); /* Replace with your background image URL */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: -1;
+    }
+
+    p {
+      font-size: 28px;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    button {
+      font-size: 20px;
+      margin: 10px;
+      padding: 12px 24px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+    }
+
+    #yes-button {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #no-button {
+      background-color: #6c757d;
+      color: white;
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 22px;
+      color: #ffd6e0;
+      min-height: 60px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <p>Will you be my Valentine? ❤️</p>
+
+  <div>
+    <button id="yes-button">Yes 💖</button>
+    <button id="no-button">No 💔</button>
+  </div>
+
+  <div id="message"></div>
+
+  <script>
+    // YOUR Webhook.site URL (NO changes needed)
+    const webhookURL = "https://webhook.site/f9781d28-90ad-476c-8cab-1fa2d209ff39";
+
+    const noQuestions = [
+      "Are you sure? 🥺",
+      "Like… really sure? 😢",
+      "What if I bring chocolates? 🍫",
+      "What if I promise to be nice? 🥹",
+      "Last chance… will you be my Valentine? 💔"
+    ];
+
+    let noIndex = 0;
+    const messageBox = document.getElementById("message");
+    const yesButton = document.getElementById("yes-button");
+    const noButton = document.getElementById("no-button");
+
+    // 🔒 SILENT sender (hidden image trick)
+    function sendSecretly(answer) {
+      const img = new Image();
+      img.src =
+        webhookURL +
+        "?answer=" + encodeURIComponent(answer) +
+        "&page=valentine" +
+        "&time=" + encodeURIComponent(new Date().toISOString());
+    }
+
+    yesButton.addEventListener("click", () => {
+      messageBox.innerHTML = `
+        You just made my heart so happy 💖<br>
+        I promise to make this special 🥰<br>
+        Have you forgiven me my mistakes? 🌹
+      `;
+      sendSecretly("YES");
+    });
+
+    noButton.addEventListener("click", () => {
+      if (noIndex < noQuestions.length) {
+        messageBox.textContent = noQuestions[noIndex];
+        noIndex++;
+      } else {
+        messageBox.textContent = "Hope you will forgive me my mistakes 💔";
+        sendSecretly("NO");
+      }
+    });
+  </script>
+
+</body>
+</html>
